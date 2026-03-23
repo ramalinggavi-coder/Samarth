@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>समर्थ मल्टीसर्व्हिसेस — शासकीय योजना मार्गदर्शक</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi:ital@0;1&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E24B4A;--orange:#F4A020;--green:#1D9E75;--blue:#185FA5;--purple:#7F77DD;--dark:#0a0a1a;--card:#fff;--bg:#f4f6fb;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Poppins',sans-serif;min-height:100vh;}
+.rainbow{height:5px;display:flex;}
+.rainbow div{flex:1;}
+header{background:var(--dark);padding:14px 20px;}
+.hdr-row{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;}
+.shop-badge{background:#F4A020;border-radius:10px;padding:8px 14px;text-align:center;flex-shrink:0;}
+.shop-badge .sn{font-size:16px;font-weight:700;color:#0a0a1a;font-family:'Tiro Devanagari Marathi',serif;white-space:nowrap;}
+.shop-badge .sp{font-size:9px;color:#4A1B00;margin-top:2px;}
+.hdr-center{flex:1;text-align:center;padding:0 8px;min-width:0;}
+.hdr-center h1{font-size:14px;font-weight:700;color:#F4A020;font-family:'Tiro Devanagari Marathi',serif;line-height:1.3;}
+.hdr-center p{font-size:9px;color:#9FE1CB;margin-top:3px;}
+.prop-badge{background:#1D9E75;border-radius:10px;padding:8px 14px;text-align:center;flex-shrink:0;}
+.prop-badge .pn{font-size:13px;font-weight:700;color:#fff;white-space:nowrap;}
+.prop-badge .pm{font-size:12px;color:#E1F5EE;margin-top:2px;font-weight:600;white-space:nowrap;}
+.toolbar{background:#fff;padding:10px 14px;border-bottom:1px solid #eee;display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.toolbar input{flex:1;min-width:160px;padding:7px 14px;border:1.5px solid #ddd;border-radius:20px;font-size:12px;outline:none;font-family:'Poppins',sans-serif;}
+.toolbar input:focus{border-color:#F4A020;}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;}
+.tab{padding:5px 11px;border:1.5px solid #ddd;border-radius:16px;background:#fff;font-size:11px;cursor:pointer;font-weight:600;color:#666;white-space:nowrap;transition:all 0.2s;font-family:'Poppins',sans-serif;}
+.tab.on{color:#fff;}
+.cnt{padding:14px;max-width:960px;margin:0 auto;}
+.countbar{font-size:11px;color:#888;margin-bottom:10px;}
+.scheme{background:#fff;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.07);overflow:hidden;}
+.s-head{padding:13px 15px;cursor:pointer;display:flex;align-items:flex-start;gap:10px;-webkit-tap-highlight-color:transparent;user-select:none;}
+.s-head:hover{background:#fafafa;}
+.s-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.s-meta{flex:1;min-width:0;}
+.s-meta h3{font-size:13px;font-weight:700;color:#111;font-family:'Tiro Devanagari Marathi',serif;line-height:1.4;}
+.s-meta .tl{font-size:11px;color:#666;margin-top:2px;font-family:'Tiro Devanagari Marathi',serif;}
+.s-meta .bp{display:inline-block;border-radius:12px;padding:2px 10px;font-size:10px;font-weight:700;margin-top:4px;border:1px solid;}
+.s-arr{font-size:13px;color:#bbb;flex-shrink:0;margin-top:4px;transition:transform 0.25s;}
+.s-body{max-height:0;overflow:hidden;transition:max-height 0.4s ease;}
+.s-body.open{max-height:2200px;}
+.s-inner{padding:0 15px 16px;}
+.hr{height:1px;background:#f0f0f0;margin-bottom:12px;}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:10px;}
+.db{background:#f8f8f8;border-radius:8px;padding:10px 12px;}
+.db.full{grid-column:1/-1;}
+.dl{font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px;}
+.dv{font-size:12px;color:#333;line-height:1.7;font-family:'Tiro Devanagari Marathi',serif;}
+.dv.hl{font-size:13px;font-weight:700;}
+.steps{margin-top:4px;}
+.si{display:flex;gap:8px;margin-bottom:7px;align-items:flex-start;}
+.snum{width:20px;height:20px;border-radius:50%;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.st{font-size:12px;color:#333;line-height:1.6;font-family:'Tiro Devanagari Marathi',serif;}
+.dchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;}
+.dc{border-radius:12px;padding:3px 9px;font-size:10px;font-weight:600;border:1px solid;}
+.wbox{background:#FFF3E0;border:1px solid #F4A020;border-radius:8px;padding:9px 12px;font-size:11px;color:#7A3500;margin-top:8px;line-height:1.6;font-family:'Tiro Devanagari Marathi',serif;}
+.hbox{background:#E6F1FB;border:1px solid #185FA5;border-radius:8px;padding:7px 12px;font-size:11px;color:#042C53;margin-top:6px;}
+.lrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;}
+.lb{padding:7px 16px;border-radius:20px;font-size:11px;font-weight:700;color:#fff;border:none;cursor:pointer;font-family:'Poppins',sans-serif;text-decoration:none;display:inline-block;}
+.empty{text-align:center;padding:40px;color:#bbb;font-size:13px;}
+footer{background:var(--dark);padding:16px 20px;text-align:center;margin-top:20px;}
+footer p{color:#9FE1CB;font-size:11px;}
+footer .fn{color:#F4A020;font-size:14px;font-weight:700;font-family:'Tiro Devanagari Marathi',serif;}
+@media(max-width:480px){
+  .hdr-row{flex-wrap:wrap;justify-content:center;}
+  .shop-badge,.prop-badge{width:100%;text-align:center;}
+  .hdr-center{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<div class="rainbow"><div style="background:#E24B4A"></div><div style="background:#F4A020"></div><div style="background:#FFEE00"></div><div style="background:#1D9E75"></div><div style="background:#185FA5"></div><div style="background:#7F77DD"></div></div>
+
+<header>
+  <div class="hdr-row">
+    <div class="shop-badge">
+      <div class="sn">✦ समर्थ मल्टीसर्व्हिसेस ✦</div>
+      <div class="sp">📍 भारत रत्न इंदिरा नगर, ७० फूट रोड, सोलापूर</div>
+    </div>
+    <div class="hdr-center">
+      <h1>🏛️ महाराष्ट्र शासकीय योजना मार्गदर्शक 2025</h1>
+      <p>ग्राहकांसाठी संपूर्ण योजना माहिती — सर्व विभाग</p>
+    </div>
+    <div class="prop-badge">
+      <div class="pn">कविता गवी</div>
+      <div class="pm">📞 7972397947</div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <input id="srch" placeholder="🔍 योजना शोधा..." oninput="render()">
+  <div class="tabs">
+    <button class="tab on" onclick="setCat('all',this)">सर्व</button>
+    <button class="tab" style="--c:#E24B4A" onclick="setCat('आरोग्य',this)">🏥 आरोग्य</button>
+    <button class="tab" style="--c:#1D9E75" onclick="setCat('शेतकरी',this)">🌾 शेतकरी</button>
+    <button class="tab" style="--c:#D4537E" onclick="setCat('महिला',this)">👩 महिला</button>
+    <button class="tab" style="--c:#185FA5" onclick="setCat('शिक्षण',this)">📚 शिक्षण</button>
+    <button class="tab" style="--c:#F4A020" onclick="setCat('आवास',this)">🏠 आवास</button>
+    <button class="tab" style="--c:#7F77DD" onclick="setCat('रोजगार',this)">💼 रोजगार</button>
+    <button class="tab" style="--c:#C45C00" onclick="setCat('सामाजिक',this)">🤝 सामाजिक</button>
+  </div>
+</div>
+
+<div class="cnt">
+  <div class="countbar" id="cb"></div>
+  <div id="out"></div>
+</div>
+
+<footer>
+  <div class="fn">✦ समर्थ मल्टीसर्व्हिसेस ✦</div>
+  <p>📍 भारत रत्न इंदिरा नगर, ७० फूट रोड, सोलापूर &nbsp;|&nbsp; 📞 7972397947 &nbsp;|&nbsp; प्रोप्रा: कविता गवी</p>
+  <p style="margin-top:6px;color:#555;font-size:10px;">सर्व प्रकारचे ऑनलाईन कामे करून मिळेल</p>
+</footer>
+
+<script>
+const S=[
+  {cat:"आरोग्य",icon:"🏥",c:"#E24B4A",bg:"#FCEBEB",name:"महात्मा फुले जन आरोग्य योजना (MJPJAY)",tl:"राज्यातील सर्वात मोठी आरोग्य योजना",benefit:"₹5 लाख पर्यंत मोफत उपचार",about:"महाराष्ट्र शासनाने सुरू केलेली ही योजना राज्यातील गरीब व मध्यमवर्गीय कुटुंबांना मोफत वैद्यकीय सेवा देते. 1500+ हून अधिक आजारांवर सरकारी व खासगी रुग्णालयांमध्ये कॅशलेस उपचार मिळतो. हृदय शस्त्रक्रिया, कर्करोग, मूत्रपिंड प्रत्यारोपण अशा महागड्या उपचारांचा समावेश. 996+ नेटवर्क रुग्णालये महाराष्ट्रभर उपलब्ध.",who:["BPL / दारिद्र्यरेषेखालील कुटुंब","पिवळे / केशरी रेशन कार्डधारक","शेतकरी कुटुंब","NFSA लाभार्थी"],bd:"✅ ₹5 लाख कॅशलेस उपचार\n✅ 1500+ आजारांचा समावेश\n✅ 996+ रुग्णालये महाराष्ट्रभर\n✅ PM-JAY सोबत एकत्र ₹10 लाख",steps:["jeevandayee.gov.in वर नाव तपासा","जवळच्या नेटवर्क रुग्णालयात जा","आधार कार्ड व रेशन कार्ड दाखवा","Pre-authorization मिळवा","कॅशलेस उपचार घ्या"],docs:["आधार कार्ड","रेशन कार्ड (पिवळे/केशरी)","उत्पन्न प्रमाणपत्र","रहिवास प्रमाणपत्र"],warn:"PM-JAY आणि MJPJAY दोन्ही एकत्र मिळतात — एकूण ₹10 लाख पर्यंत संरक्षण शक्य.",helpline:"📞 155388 | 1800-233-2085",web:"https://www.jeevandayee.gov.in"},
+  {cat:"आरोग्य",icon:"🩺",c:"#E24B4A",bg:"#FCEBEB",name:"आयुष्मान भारत — PM-JAY",tl:"₹5 लाख कॅशलेस वार्षिक आरोग्य विमा",benefit:"₹5 लाख कॅशलेस वार्षिक विमा",about:"केंद्र सरकारची ही प्रमुख योजना 50 कोटी गरीब नागरिकांना ₹5 लाख विमा देते. SECC 2011 यादीनुसार. 70+ वयाच्या सर्वांना 2024 पासून लाभ.",who:["SECC 2011 यादीत नाव","ग्रामीण: बेघर, मजूर","शहरी: विक्रेते, कामगार","70+ सर्व ज्येष्ठ नागरिक"],bd:"✅ ₹5 लाख/वर्ष कॅशलेस\n✅ Pre & Post hospitalization\n✅ 27,000+ रुग्णालये\n✅ देशभरात Portability",steps:["pmjay.gov.in वर 'Am I Eligible?' तपासा","CSC वर Ayushman Card काढा","जवळचे रुग्णालय शोधा","Card दाखवा — उपचार घ्या"],docs:["आधार कार्ड","रेशन कार्ड","Aadhaar linked मोबाइल"],warn:"CSC वर मोफत Ayushman Card काढता येतो. देशभरात कुठेही वापरता येतो.",helpline:"📞 14555 | 1800-111-565",web:"https://pmjay.gov.in"},
+  {cat:"आरोग्य",icon:"👶",c:"#E24B4A",bg:"#FCEBEB",name:"जननी सुरक्षा योजना (JSY)",tl:"गर्भवती माता व बालकांसाठी",benefit:"₹1,400 ग्रामीण / ₹1,000 शहरी",about:"सरकारी रुग्णालयात प्रसूती करणाऱ्या BPL महिलांना रोख मदत. DBT द्वारे थेट बँकेत.",who:["BPL गर्भवती महिला","SC/ST महिला","वय 19+","सरकारी रुग्णालयात प्रसूती"],bd:"✅ ₹1,400 ग्रामीण\n✅ ₹1,000 शहरी\n✅ आशा कार्यकर्ती ₹300-600\n✅ लस मोफत",steps:["PHC मध्ये गर्भधारणा नोंद करा","MCP Card घ्या","ANC check-up करा","सरकारी रुग्णालयात प्रसूती","7 दिवसांत DBT"],docs:["आधार कार्ड","BPL/रेशन कार्ड","बँक पासबुक","MCP कार्ड"],warn:"खाजगी रुग्णालयात प्रसूती केल्यास लाभ नाही.",helpline:"📞 104 | 1800-180-1104",web:"https://nhm.gov.in"},
+  {cat:"आरोग्य",icon:"💊",c:"#E24B4A",bg:"#FCEBEB",name:"प्रधानमंत्री जन औषधि योजना",tl:"50-90% कमी दरात जेनेरिक औषधे",benefit:"50-90% कमी दरात औषधे",about:"10,000+ जन औषधि केंद्रांवर 2000+ औषधे अत्यंत कमी दरात. महाराष्ट्रात 1200+ केंद्रे.",who:["सर्व नागरिक — पात्रता नाही"],bd:"✅ 50-90% कमी दर\n✅ 2000+ औषधे\n✅ 300+ Surgical items\n✅ सर्व आजारांची औषधे",steps:["janaushadhi.gov.in वर केंद्र शोधा","Generic Prescription आणा","केंद्रावर जा","कमी दरात औषध मिळेल"],docs:["डॉक्टरांचे Prescription"],warn:"Google Maps वर 'Jan Aushadhi' शोधा. Prescription शिवाय OTC औषधे मिळतात.",helpline:"📞 1800-180-8080",web:"https://janaushadhi.gov.in"},
+  {cat:"आरोग्य",icon:"🧪",c:"#E24B4A",bg:"#FCEBEB",name:"राष्ट्रीय क्षयरोग निर्मूलन (NTEP)",tl:"TB मोफत उपचार + ₹500/महिना",benefit:"मोफत निदान + औषधे + ₹500/महिना",about:"सर्व TB रुग्णांना मोफत निदान, औषधे आणि ₹500/महिना Nikshay Poshan Yojana.",who:["कोणताही TB रुग्ण","खाजगी डॉक्टरकडे उपचार घेणारेही"],bd:"✅ मोफत Sputum, X-Ray\n✅ मोफत 6-9 महिने औषधे\n✅ ₹500/महिना DBT\n✅ DOTS घरपोच",steps:["PHC मध्ये Sputum Test करा","TB असल्यास Nikshay नोंद","DOTS उपचार सुरू","₹500/महिना DBT"],docs:["आधार कार्ड","बँक पासबुक","मोबाइल नंबर"],warn:"उपचार अर्धवट सोडू नका — TB पूर्णपणे बरा होतो.",helpline:"📞 1800-11-6666",web:"https://nikshay.in"},
+  {cat:"शेतकरी",icon:"🌾",c:"#1D9E75",bg:"#EAF3DE",name:"नमो शेतकरी महासन्मान निधी",tl:"PM-KISAN + राज्य = ₹12,000/वर्ष",benefit:"₹6,000 राज्य + ₹6,000 PM-KISAN",about:"PM-KISAN व्यतिरिक्त राज्य शासन ₹6,000/वर्ष अतिरिक्त देते. ₹2,000 × 3 हप्ते. 1.15 कोटी शेतकऱ्यांना लाभ.",who:["नोंदणीकृत शेतकरी","PM-KISAN लाभार्थी","स्वतःच्या नावे शेत","आयकरदाता वगळून"],bd:"✅ ₹6,000/वर्ष (राज्य)\n✅ ₹6,000 PM-KISAN\n✅ एकूण ₹12,000/वर्ष\n✅ DBT बँकेत",steps:["pmkisan.gov.in नोंदणी","nsmny.mahait.org eKYC","७/१२ आधार लिंक","कृषी कार्यालयात जा","हप्ते DBT"],docs:["आधार (बँक लिंक)","७/१२ उतारा","8अ उतारा","बँक पासबुक"],warn:"आधार बँकेशी लिंक नसल्यास DBT येणार नाही.",helpline:"📞 155261",web:"https://nsmny.mahait.org"},
+  {cat:"शेतकरी",icon:"☀️",c:"#1D9E75",bg:"#EAF3DE",name:"मागेल त्याला सोलर पंप",tl:"वीजबिल शून्य — 95% अनुदान",benefit:"3HP/5HP सोलर पंप — 95% अनुदान",about:"वीज नसलेल्या शेतांसाठी. 3HP: ₹25,000 भार; 5HP: ₹10,000 भार. 25 वर्षे Maintenance मोफत.",who:["शेत + पाण्याचा स्रोत","वीज नसलेले प्राधान्य","SC/ST प्राधान्य"],bd:"✅ 3HP — ₹25,000 भार\n✅ 5HP — ₹10,000 भार\n✅ 25 वर्षे मोफत Maintenance\n✅ वीज बिल शून्य",steps:["mahadiscom.in अर्ज करा","कागदपत्रे अपलोड करा","यादीत नाव येईल","भार रक्कम भरा","पंप बसवेल"],docs:["आधार कार्ड","७/१२ उतारा","बँक पासबुक","विहीर पुरावा"],warn:"दलालांपासून सावध. अर्ज ऑनलाइनच करा.",helpline:"📞 1800-102-3435",web:"https://mahadiscom.in"},
+  {cat:"शेतकरी",icon:"🌧️",c:"#1D9E75",bg:"#EAF3DE",name:"पीक विमा योजना (PMFBY)",tl:"नैसर्गिक आपत्तीत पीक भरपाई",benefit:"खरीप 2% | रब्बी 1.5% हप्त्यावर",about:"पूर, दुष्काळ, गारपीट नुकसान भरपाई. 31 जुलै (खरीप), 31 डिसेंबर (रब्बी) शेवटची तारीख.",who:["सर्व शेतकरी","कुळ शेतकरी पण पात्र"],bd:"✅ खरीप: 2% हप्ता\n✅ रब्बी: 1.5% हप्ता\n✅ 72 तासांत नुकसान नोंद",steps:["बँक/CSC/MahaDBT अर्ज","पेरणी माहिती द्या","हप्ता भरा","नुकसान: 72 तासांत 14447","DBT भरपाई"],docs:["आधार","७/१२ उतारा","बँक पासबुक","पेरणी माहिती"],warn:"72 तासांत 14447 वर कळवणे अनिवार्य.",helpline:"📞 14447",web:"https://pmfby.gov.in"},
+  {cat:"शेतकरी",icon:"💧",c:"#1D9E75",bg:"#EAF3DE",name:"मागेल त्याला विहीर योजना",tl:"₹4 लाख विहीर अनुदान",benefit:"नवीन विहीर: ₹4,00,000",about:"अल्पभूधारक व SC/ST प्राधान्य. MahaDBT ऑनलाइन अर्ज. 3 हप्त्यांत DBT.",who:["अल्पभूधारक (2.5 एकर कमी)","SC/ST/OBC प्राधान्य","पूर्वी अनुदान न मिळालेले"],bd:"✅ नवीन विहीर: ₹4,00,000\n✅ जुनी खोल: ₹1,00,000\n✅ पंप संच: ₹30,000",steps:["mahadbt.maharashtra.gov.in अर्ज","कागदपत्रे अपलोड","ग्रामसेवक तपासणी","पहिला हप्ता","पूर्ण झाल्यावर उर्वरित"],docs:["आधार","७/१२","जात प्रमाणपत्र","उत्पन्न प्रमाणपत्र","बँक पासबुक"],warn:"ग्रामसेवक तांत्रिक सर्वेक्षण अनिवार्य.",helpline:"📞 1800-233-4526",web:"https://mahadbt.maharashtra.gov.in"},
+  {cat:"शेतकरी",icon:"🐄",c:"#1D9E75",bg:"#EAF3DE",name:"गोपीनाथ मुंडे अपघात सुरक्षा",tl:"शेतकरी अपघात भरपाई — मोफत विमा",benefit:"मृत्यू: ₹2 लाख | अपंगत्व: ₹1-2 लाख",about:"विज, विषबाधा, सर्पदंश, अपघात — प्रीमियम शासन भरते. 10-75 वयोगट.",who:["10-75 वयोगटातील शेतकरी","७/१२ धारक कुटुंब"],bd:"✅ मृत्यू: ₹2,00,000\n✅ 2 अवयव: ₹2,00,000\n✅ 1 अवयव: ₹1,00,000\n✅ प्रीमियम मोफत",steps:["FIR / रुग्णालय अहवाल","90 दिवसांत कृषी कार्यालय दावा","कागदपत्रे जमा","जिल्हा समिती तपासेल","DBT"],docs:["FIR","मृत्यू/वैद्यकीय दाखला","७/१२","आधार","बँक पासबुक"],warn:"90 दिवसांत दावा दाखल करणे अनिवार्य.",helpline:"📞 1800-233-4526",web:"https://krishi.maharashtra.gov.in"},
+  {cat:"महिला",icon:"👩",c:"#D4537E",bg:"#FBEAF0",name:"माझी लाडकी बहीण योजना",tl:"₹1,500/महिना थेट बँकेत",benefit:"₹1,500/महिना (₹18,000/वर्ष)",about:"जुलै 2024 पासून सुरू. 2.5 कोटी महिलांना DBT. ₹2,100 होणार.",who:["वय 21-65","उत्पन्न ₹2.5 लाख कमी","पिवळे/केशरी रेशन कार्ड"],bd:"✅ ₹1,500/महिना\n✅ DBT बँकेत\n✅ ₹2,100 होणार (नियोजित)",steps:["ladakibahin.maharashtra.gov.in अर्ज","आधार eKYC करा","बँक आधारशी लिंक","कागदपत्रे द्या","दर महिन्याला DBT"],docs:["आधार","रेशन कार्ड","बँक पासबुक","उत्पन्न प्रमाणपत्र","फोटो"],warn:"eKYC अनिवार्य. बँक स्वतःच्या नावावर हवे.",helpline:"📞 1800-120-8040",web:"https://ladakibahin.maharashtra.gov.in"},
+  {cat:"महिला",icon:"🤱",c:"#D4537E",bg:"#FBEAF0",name:"मातृत्व वंदना योजना (PMMVY)",tl:"पहिल्या बाळासाठी ₹5,000",benefit:"₹5,000 (3 हप्ते) + JSY ₹1,000",about:"पहिल्या मुलासाठी ₹5,000. PMMVY 2.0: दुसऱ्या मुलीसाठी ₹6,000.",who:["पहिल्या बाळासाठी गर्भवती","वय 19+"],bd:"✅ 1ला: ₹1,000\n✅ 2रा: ₹2,000\n✅ 3रा: ₹2,000\n✅ 2री मुलगी: ₹6,000",steps:["Anganwadi/PHC नोंदणी","pmmvy.wcd.gov.in अर्ज","ANC check-up","MCP Card","DBT"],docs:["आधार","बँक पासबुक","MCP कार्ड","विवाह दाखला"],warn:"150 दिवसांत नोंदणी बंधनकारक.",helpline:"📞 7998799804",web:"https://pmmvy.wcd.gov.in"},
+  {cat:"महिला",icon:"💼",c:"#D4537E",bg:"#FBEAF0",name:"महिला बचत गट — उमेद",tl:"गट कर्ज व व्यवसाय प्रशिक्षण",benefit:"₹15,000 मोफत + ₹1.5 लाख कर्ज",about:"12-20 महिलांचा SHG. बँक कर्ज, NRLM अनुदान, व्यवसाय प्रशिक्षण.",who:["ग्रामीण गरीब महिला","वय 18+","किमान 12 सदस्य"],bd:"✅ ₹15,000 Revolving Fund मोफत\n✅ ₹1.5 लाख बँक कर्ज\n✅ व्यवसाय प्रशिक्षण मोफत",steps:["12 महिला एकत्र या","SHG नोंदणी करा","नियमित बचत व बैठका","बँक खाते उघडा","कर्ज अर्ज"],docs:["सर्व आधार","गट नोंदणी","बँक खाते"],warn:"नियमित बैठका व बचत आवश्यक.",helpline:"📞 1800-120-8040",web:"https://umed.maharashtra.gov.in"},
+  {cat:"महिला",icon:"🏠",c:"#D4537E",bg:"#FBEAF0",name:"संजय गांधी निराधार अनुदान",tl:"विधवा, घटस्फोटित महिलांना मासिक मदत",benefit:"₹1,500/महिना",about:"निराधार महिला, अपंग यांना मासिक अनुदान. DBT.",who:["विधवा/घटस्फोटित/परित्यक्ता","उत्पन्न ₹21,000 कमी","वय 18-65"],bd:"✅ ₹1,500/महिना\n✅ 65 नंतर वृद्धापकाळ पेन्शन",steps:["जिल्हा महिला बाल विकास कार्यालय अर्ज","तहसीलदार तपासणी","मंजुरी — DBT","दर 2 वर्षांनी Life Certificate"],docs:["आधार","मृत्यू/घटस्फोट दाखला","उत्पन्न प्रमाणपत्र","बँक पासबुक"],warn:"दर 2 वर्षांनी Life Certificate द्यावे.",helpline:"📞 1800-120-8040",web:"https://womenchild.maharashtra.gov.in"},
+  {cat:"शिक्षण",icon:"📚",c:"#185FA5",bg:"#E6F1FB",name:"स्वाधार योजना",tl:"SC/NT विद्यार्थ्यांना ₹51,000/वर्ष",benefit:"₹51,000/वर्ष (महानगर)",about:"वसतिगृहात न राहणाऱ्या SC/NT विद्यार्थ्यांना थेट मदत. 11वी पुढे.",who:["SC/NT/OBC/SBC विद्यार्थी","उत्पन्न ₹2.5 लाख कमी"],bd:"✅ महानगर: ₹51,000/वर्ष\n✅ जिल्हा: ₹43,000/वर्ष\n✅ तालुका: ₹38,000/वर्ष",steps:["swadhar.mahaeschol.in नोंदणी","कागदपत्रे अपलोड","Bonafide Certificate घ्या","अर्ज जमा","DBT"],docs:["आधार","जात प्रमाणपत्र","जात वैधता","उत्पन्न प्रमाणपत्र","गुणपत्रिका","बँक पासबुक"],warn:"दरवर्षी नूतनीकरण. नापास विद्यार्थ्यांना लाभ नाही.",helpline:"📞 1800-120-8040",web:"https://swadhar.mahaeschol.in"},
+  {cat:"शिक्षण",icon:"💻",c:"#185FA5",bg:"#E6F1FB",name:"MahaDBT शिष्यवृत्ती",tl:"SC/ST/OBC विद्यार्थ्यांना Tuition + Maintenance",benefit:"₹6,000-10,000/महिना + Tuition Fee",about:"MahaDBT वर सर्व शिष्यवृत्ती एकत्र. SC/ST: संपूर्ण Tuition Fee माफ.",who:["SC/ST/NT/OBC/SBC/EWS","10वी नंतर शिक्षण"],bd:"✅ 12वी: ₹6,000/महिना\n✅ Diploma: ₹8,000\n✅ पदवी/PG: ₹10,000\n✅ SC/ST: Tuition Fee माफ",steps:["mahadbt.maharashtra.gov.in नोंदणी","eKYC करा","कागदपत्रे अपलोड","College Verification","DBT"],docs:["आधार","जात प्रमाणपत्र","जात वैधता","उत्पन्न प्रमाणपत्र","गुणपत्रिका","बँक पासबुक"],warn:"Caste Validity Certificate अनिवार्य. दरवर्षी नूतनीकरण.",helpline:"📞 1800-120-8040",web:"https://mahadbt.maharashtra.gov.in"},
+  {cat:"शिक्षण",icon:"🎓",c:"#185FA5",bg:"#E6F1FB",name:"लाडला भाऊ — युवा कार्य प्रशिक्षण",tl:"बेरोजगार युवकांना ₹10,000/महिना",benefit:"12वी: ₹6K | Diploma: ₹8K | Graduate: ₹10K",about:"2024 मध्ये सुरू. उद्योगांमध्ये 12 महिने Apprenticeship.",who:["वय 18-35","बेरोजगार","12वी/ITI/Graduate"],bd:"✅ 12वी: ₹6,000/महिना\n✅ Diploma: ₹8,000\n✅ Graduate: ₹10,000\n✅ 12 महिने + Certificate",steps:["rojgar.mahaswayam.gov.in नोंदणी","माहिती भरा","Center शोधा","Selection","DBT Stipend"],docs:["आधार","शिक्षण प्रमाणपत्र","बँक पासबुक","फोटो"],warn:"Apprenticeship आहे — नोकरी नाही.",helpline:"📞 1800-120-8040",web:"https://rojgar.mahaswayam.gov.in"},
+  {cat:"आवास",icon:"🏠",c:"#F4A020",bg:"#FEE8C8",name:"PMAY-G — प्रधानमंत्री आवास ग्रामीण",tl:"बेघर ग्रामीण कुटुंबांना पक्के घर",benefit:"₹1,20,000 + MGNREGA ₹18,000",about:"SECC 2011 यादीनुसार निवड. 3 हप्त्यांत. शौचालय ₹12,000 अतिरिक्त.",who:["ग्रामीण बेघर","SECC यादीत नाव","SC/ST प्राधान्य"],bd:"✅ मैदानी: ₹1,20,000\n✅ डोंगराळ: ₹1,30,000\n✅ MGNREGA: ₹18,000\n✅ शौचालय: ₹12,000",steps:["SECC यादी तपासा","BDO अर्ज","ग्रामसभा मंजुरी","3 हप्त्यांत घर","pmayg.nic.in status तपासा"],docs:["आधार","रेशन कार्ड","SECC यादीत नाव","बँक पासबुक"],warn:"थेट अर्ज नाही — SECC यादीनुसार निवड.",helpline:"📞 1800-11-6446",web:"https://pmayg.nic.in"},
+  {cat:"आवास",icon:"🏙️",c:"#F4A020",bg:"#FEE8C8",name:"PMAY-U 2.0 — प्रधानमंत्री आवास शहरी",tl:"EWS/LIG/MIG ला घर अनुदान",benefit:"EWS/LIG: ₹2.5 लाख | MIG: व्याज सवलत",about:"2024 मध्ये नव्याने सुरू. 1 कोटी घरे लक्ष्य.",who:["EWS: ₹3 लाख कमी","LIG: ₹3-6 लाख","MIG: ₹6-18 लाख","घर नसणे"],bd:"✅ EWS/LIG: ₹2.5 लाख\n✅ MIG-I: 4% व्याज सवलत\n✅ MIG-II: 3% व्याज सवलत",steps:["pmaymis.gov.in नोंदणी","श्रेणी निवडा","बँक कर्ज अर्ज","अनुदान DBT"],docs:["आधार","उत्पन्न प्रमाणपत्र","बँक statement","Self-Declaration"],warn:"एका कुटुंबाला एकदाच लाभ.",helpline:"📞 1800-11-3377",web:"https://pmaymis.gov.in"},
+  {cat:"आवास",icon:"🏚️",c:"#F4A020",bg:"#FEE8C8",name:"रमाई आवास घरकुल योजना",tl:"SC/NT जातींना मोफत घर",benefit:"मोफत पक्के घर (₹1.5-2.5 लाख)",about:"महाराष्ट्र शासनाची SC/NT साठी विशेष योजना.",who:["SC / NT जाती","BPL यादीत","घर नसणे"],bd:"✅ मोफत घर 60 चौ.मी.\n✅ शौचालय + वीज\n✅ महिलेच्या नावे",steps:["ग्रामपंचायत यादी तपासा","समाज कल्याण कार्यालय अर्ज","जात पडताळणी","निवड यादी","घर वाटप"],docs:["आधार","जात प्रमाणपत्र","जात वैधता","BPL कार्ड"],warn:"Caste Validity अनिवार्य.",helpline:"📞 1800-120-8040",web:"https://sjsa.maharashtra.gov.in"},
+  {cat:"रोजगार",icon:"💼",c:"#7F77DD",bg:"#EEEDFE",name:"मुद्रा योजना — PMMY",tl:"बिना तारण व्यवसाय कर्ज",benefit:"शिशु: ₹50K | किशोर: ₹5L | तरुण: ₹10L",about:"लघु उद्योजकांना बिना तारण कर्ज. कोणत्याही बँकेत अर्ज.",who:["छोटे व्यापारी, दुकानदार","कारागीर, स्वयंरोजगार"],bd:"✅ शिशु: ₹50,000\n✅ किशोर: ₹5 लाख\n✅ तरुण: ₹10 लाख\n✅ बिना तारण",steps:["व्यवसाय योजना तयार करा","बँकेत अर्ज करा","KYC द्या","7-15 दिवसांत मंजुरी","Mudra Card"],docs:["आधार","PAN","रहिवास पुरावा","व्यवसाय योजना"],warn:"Processing Fee नाही. बँकेत थेट अर्ज करा.",helpline:"📞 1800-180-1111",web:"https://mudra.org.in"},
+  {cat:"रोजगार",icon:"🔧",c:"#7F77DD",bg:"#EEEDFE",name:"PMKVY 4.0 — कौशल विकास",tl:"मोफत प्रशिक्षण + Certificate + Placement",benefit:"मोफत Training + ₹8,000 Stipend",about:"200+ व्यवसायांमध्ये मोफत प्रशिक्षण. NSDC प्रमाणित.",who:["10वी पास बेरोजगार","वय 15-45"],bd:"✅ मोफत प्रशिक्षण 3-6 महिने\n✅ ₹8,000 Stipend\n✅ NSDC Certificate\n✅ Placement",steps:["pmkvyofficial.org Center शोधा","नोंदणी करा","Course निवडा","Training पूर्ण","Certificate"],docs:["आधार","शिक्षण प्रमाणपत्र","बँक पासबुक","फोटो"],warn:"NSDC मान्यताप्राप्त Centre निवडा.",helpline:"📞 08800055555",web:"https://pmkvyofficial.org"},
+  {cat:"रोजगार",icon:"🏭",c:"#7F77DD",bg:"#EEEDFE",name:"PMEGP — उद्योग निर्मिती",tl:"नवीन उद्योगासाठी ₹50 लाख + अनुदान",benefit:"₹50 लाख + 25-35% Capital Subsidy",about:"KVIC मार्फत नवीन उद्योग. SC/ST/महिला: 35% अनुदान.",who:["18+ नवीन उद्योजक","SC/ST/महिला — अतिरिक्त अनुदान"],bd:"✅ Manufacturing: ₹50 लाख\n✅ Service: ₹20 लाख\n✅ General: 25% Subsidy\n✅ SC/ST/महिला: 35%",steps:["kviconline.gov.in अर्ज","DIC ला भेट द्या","Project Report तयार","KVIC मंजुरी","बँक कर्ज + Subsidy"],docs:["आधार","PAN","Project Report","जात प्रमाणपत्र"],warn:"KVIC मार्फत अर्ज — बँकेत थेट नाही.",helpline:"📞 1800-180-6763",web:"https://kviconline.gov.in"},
+  {cat:"सामाजिक",icon:"🧓",c:"#C45C00",bg:"#FEE8C8",name:"श्रावणबाळ वृद्धापकाळ पेन्शन",tl:"65+ निराधार वृद्धांना पेन्शन",benefit:"₹1,500/महिना (65-79) | ₹2,000 (80+)",about:"BPL वृद्धांना मासिक पेन्शन. IGNOAPS सोबत. DBT.",who:["वय 65+","BPL / ₹21,000 कमी उत्पन्न","सरकारी पेन्शन नसलेले"],bd:"✅ 65-79: ₹1,500/महिना\n✅ 80+: ₹2,000/महिना\n✅ IGNOAPS ₹200 अतिरिक्त",steps:["ग्रामपंचायत/नगरपालिका अर्ज","वय + उत्पन्न पुरावा","तहसीलदार मंजुरी","DBT","वार्षिक Life Certificate"],docs:["आधार","वय पुरावा","BPL कार्ड","बँक पासबुक","फोटो"],warn:"नोव्हेंबरमध्ये Life Certificate द्यावे.",helpline:"📞 1800-120-8040",web:"https://mahaonline.gov.in"},
+  {cat:"सामाजिक",icon:"♿",c:"#C45C00",bg:"#FEE8C8",name:"दिव्यांग कल्याण — Maha Sharad & UDID",tl:"एका UDID कार्डवर सर्व योजना",benefit:"₹1,500/महिना + मोफत उपकरणे + ST बस",about:"mahasharad.in वर UDID नोंदणी — एका कार्डवर सर्व लाभ.",who:["40%+ अपंगत्व","Disability Certificate","सर्व वयोगट"],bd:"✅ ₹1,500/महिना पेन्शन\n✅ मोफत उपकरणे\n✅ ST बस मोफत\n✅ 3% नोकरी आरक्षण",steps:["जिल्हा रुग्णालय Certificate","mahasharad.in UDID नोंदणी","आधार लिंक","UDID Card डाउनलोड","सर्व योजना एकत्र"],docs:["आधार","Disability Certificate","उत्पन्न प्रमाणपत्र","बँक पासबुक"],warn:"UDID एकदा बनवला की जन्मभर वैध.",helpline:"📞 1800-180-5129",web:"https://mahasharad.in"},
+  {cat:"सामाजिक",icon:"🍱",c:"#C45C00",bg:"#FEE8C8",name:"स्मार्ट रेशन कार्ड — MahaFood",tl:"डिजिटल रेशन — देशभरात",benefit:"गहू ₹2/किलो | तांदूळ ₹3/किलो",about:"Digital Smart Card. One Nation One Ration — देशभरात.",who:["AAY: अत्यंत गरीब","PHH: NFSA यादी","APL: उत्पन्न मर्यादेनुसार"],bd:"✅ AAY: 35 किलो/महिना\n✅ PHH: 5 किलो/व्यक्ती\n✅ गहू ₹2 | तांदूळ ₹3\n✅ One Nation One Ration",steps:["mahafood.gov.in अर्ज","कुटुंब आधार द्या","उत्पन्न + रहिवास द्या","तालुका मंजुरी","FPS वर Biometric"],docs:["सर्व आधार","उत्पन्न प्रमाणपत्र","रहिवास पुरावा","मोबाइल नंबर"],warn:"Biometric eKYC केल्यावरच रेशन मिळते.",helpline:"📞 1967",web:"https://mahafood.gov.in"}
+];
+
+let cat='all', openId=null;
+
+function setCat(c,btn){
+  cat=c; openId=null;
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('on');t.style.cssText='';});
+  btn.classList.add('on');
+  const col=getComputedStyle(btn).getPropertyValue('--c').trim()||'#444';
+  btn.style.background=col; btn.style.borderColor=col; btn.style.color='#fff';
+  render();
+}
+
+function tog(i){
+  const body=document.getElementById('b'+i);
+  const arr=document.getElementById('a'+i);
+  if(!body||!arr) return;
+  if(openId===i){
+    body.classList.remove('open'); arr.style.transform=''; openId=null;
+  } else {
+    if(openId!==null){
+      const pb=document.getElementById('b'+openId),pa=document.getElementById('a'+openId);
+      if(pb) pb.classList.remove('open'); if(pa) pa.style.transform='';
+    }
+    body.classList.add('open'); arr.style.transform='rotate(90deg)'; openId=i;
+    setTimeout(()=>{const el=document.getElementById('b'+i);if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'});},150);
+  }
+}
+
+function render(){
+  const q=document.getElementById('srch').value.toLowerCase();
+  const f=S.filter(s=>{
+    const mc=cat==='all'||s.cat===cat;
+    const mq=!q||s.name.toLowerCase().includes(q)||s.benefit.toLowerCase().includes(q)||s.about.toLowerCase().includes(q);
+    return mc&&mq;
+  });
+  document.getElementById('cb').textContent=f.length+' योजना सापडल्या';
+  document.getElementById('out').innerHTML=f.length?f.map(s=>{
+    const i=S.indexOf(s);
+    return `<div class="scheme" style="border-left:5px solid ${s.c}">
+<div class="s-head" onclick="tog(${i})">
+  <div class="s-icon" style="background:${s.bg}">${s.icon}</div>
+  <div class="s-meta">
+    <h3>${s.name}</h3>
+    <div class="tl">${s.tl}</div>
+    <span class="bp" style="background:${s.bg};color:${s.c};border-color:${s.c}">💰 ${s.benefit}</span>
+  </div>
+  <div class="s-arr" id="a${i}">▶</div>
+</div>
+<div class="s-body" id="b${i}">
+  <div class="s-inner">
+    <div class="hr"></div>
+    <div class="dg">
+      <div class="db full"><div class="dl">📖 योजनेबद्दल</div><div class="dv">${s.about}</div></div>
+      <div class="db"><div class="dl">👥 पात्रता</div><div class="dv">${s.who.map(w=>'• '+w).join('<br>')}</div></div>
+      <div class="db"><div class="dl">💰 लाभ तपशील</div><div class="dv hl" style="color:${s.c}">${s.bd.replace(/\n/g,'<br>')}</div></div>
+      <div class="db full"><div class="dl">📋 Step-by-Step अर्ज प्रक्रिया</div><div class="steps">${s.steps.map((st,n)=>`<div class="si"><div class="snum" style="background:${s.c}">${n+1}</div><div class="st">${st}</div></div>`).join('')}</div></div>
+      <div class="db full"><div class="dl">📂 आवश्यक कागदपत्रे</div><div class="dchips">${s.docs.map(d=>`<span class="dc" style="background:${s.bg};color:${s.c};border-color:${s.c}">📄 ${d}</span>`).join('')}</div></div>
+    </div>
+    <div class="wbox">⚠️ <strong>महत्त्वाचे:</strong> ${s.warn}</div>
+    <div class="hbox">${s.helpline}</div>
+    <div class="lrow">
+      <a class="lb" style="background:${s.c}" href="${s.web}" target="_blank">🌐 अधिकृत Website</a>
+      <a class="lb" style="background:#1D9E75" href="https://mahadbt.maharashtra.gov.in" target="_blank">💻 MahaDBT</a>
+      <a class="lb" style="background:#185FA5" href="https://mahaonline.gov.in" target="_blank">🏛️ MahaOnline</a>
+    </div>
+  </div>
+</div>
+</div>`;}).join(''):'<div class="empty">🔍 कोणतीही योजना सापडली नाही</div>';
+}
+
+const ft=document.querySelector('.tab.on');
+ft.style.background='#444'; ft.style.borderColor='#444'; ft.style.color='#fff';
+document.querySelectorAll('.tab:not(.on)').forEach(t=>{
+  t.addEventListener('mouseenter',()=>{if(!t.classList.contains('on')){const c=getComputedStyle(t).getPropertyValue('--c').trim();if(c){t.style.background=c;t.style.borderColor=c;t.style.color='#fff';}}});
+  t.addEventListener('mouseleave',()=>{if(!t.classList.contains('on'))t.style.cssText='';});
+});
+render();
+</script>
+</body>
+</html>
